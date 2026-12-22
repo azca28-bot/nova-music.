@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "NOVA MUSIC",
+  "short_name": "NOVA MUSIC",
+  "description": "Pemutar musik pribadi dan pencarian katalog Spotify.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#101010",
+  "theme_color": "#101010",
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}
+  ]
+}

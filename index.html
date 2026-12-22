@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="NOVA MUSIC — pemutar musik pribadi dan pencarian Spotify.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <title>NOVA MUSIC — Your sound, your universe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NOVA MUSIC home"><span class="brand-mark">✦</span><span>NOVA<span class="brand-light"> MUSIC</span></span></a>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <button class="nav-item active" data-view="home">⌂ <span>Beranda</span></button>
+        <button class="nav-item" data-view="search">⌕ <span>Jelajahi</span></button>
+        <button class="nav-item" data-view="favorites">♡ <span>Favorit</span></button>
+      </nav>
+      <div class="side-heading">KOLEKSI KAMU</div>
+      <button class="side-action" id="importSide">＋ Tambahkan lagu</button>
+      <button class="side-action" id="createPlaylist">＋ Playlist baru</button>
+      <div class="playlist-list" id="playlistList"></div>
+      <div class="sidebar-note">Musikmu. Ruangmu.<br><span>Putar file audio milikmu sendiri.</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="history-buttons"><button id="backBtn" aria-label="Kembali">‹</button><button id="forwardBtn" aria-label="Maju">›</button></div>
+        <div class="top-actions"><span class="local-pill"><i></i> NOVA MUSIC</span><button class="profile" id="installBtn" title="Pasang aplikasi" hidden>↓</button></div>
+      </header>
+
+      <section class="view active-view" id="homeView">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">WELCOME TO YOUR SOUND SPACE</div>
+            <h1>Temukan ritme<br><em>versimu sendiri.</em></h1>
+            <p>Semua lagu favoritmu, dalam satu tempat.</p>
+            <button class="primary-btn" id="heroImport">＋ Tambahkan musik</button>
+          </div>
+          <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="planet">✦</div><span class="art-caption">N / M</span></div>
+        </div>
+
+        <div class="section-heading"><div><div class="eyebrow">YOUR LIBRARY</div><h2>Baru ditambahkan</h2></div><button class="text-btn" id="showAll">Lihat semua</button></div>
+        <div class="track-grid" id="recentGrid">
+          <div class="empty-state"><div class="empty-icon">♫</div><h3>Playlist-mu masih kosong</h3><p>Tambahkan file MP3, M4A, WAV, atau audio lain dari laptop.</p><button class="outline-btn" id="emptyImport">Pilih file musik</button></div>
+        </div>
+
+        <div class="section-heading favorite-heading"><div><div class="eyebrow">SAVED FOR LATER</div><h2>Favorit kamu</h2></div><button class="text-btn" data-goto="favorites">Lihat semua</button></div>
+        <div class="mini-track-list" id="homeFavorites"><p class="muted">Lagu yang kamu beri tanda hati akan muncul di sini.</p></div>
+      </section>
+
+      <section class="view" id="searchView">
+        <div class="page-title"><div class="eyebrow">DISCOVER</div><h1>Jelajahi musik</h1><p>Cari koleksi lokal atau temukan lagu di Spotify.</p></div>
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Cari di koleksi lokal..." autocomplete="off"></label>
+        <div class="spotify-search">
+          <div><span class="eyebrow">SPOTIFY CATALOG</span><h2>Temukan jutaan lagu</h2><p>Pencarian akan dibuka di Spotify agar kamu bisa memilih lagu dari katalog resminya.</p></div>
+          <div class="spotify-search-controls"><input id="spotifyInput" type="search" placeholder="Judul lagu, artis, atau album..." autocomplete="off"><button class="primary-btn" id="spotifySearchBtn">Cari di Spotify ↗</button></div>
+        </div>
+        <div id="searchResults" class="track-grid"></div>
+      </section>
+
+      <section class="view" id="favoritesView">
+        <div class="page-title"><div class="eyebrow">YOUR COLLECTION</div><h1>Lagu favorit</h1><p>Kumpulan lagu pilihanmu.</p></div>
+        <div id="favoriteResults" class="track-grid"></div>
+      </section>
+
+      <section class="view" id="playlistView">
+        <div class="page-title"><div class="eyebrow">PLAYLIST</div><h1 id="playlistTitle">Playlist</h1><p id="playlistDescription">Koleksi pilihanmu.</p></div>
+        <div id="playlistResults" class="track-grid"></div>
+      </section>
+    </main>
+
+    <aside class="lyrics-panel" id="lyricsPanel">
+      <div class="lyrics-top"><div><div class="eyebrow">NOW PLAYING</div><h3>Lirik lagu</h3></div><button id="closeLyrics" aria-label="Tutup lirik">×</button></div>
+      <div class="lyrics-cover" id="lyricsCover">✦</div>
+      <h2 id="lyricsSong">Belum ada lagu</h2><p id="lyricsArtist">Pilih lagu untuk mulai</p>
+      <div class="lyrics-text" id="lyricsText">Lirik akan tampil di sini.<br><br>Tambahkan lirik melalui tombol “Edit lirik” pada pemutar.</div>
+      <button class="outline-btn full-btn" id="editLyrics">＋ Edit lirik</button>
+    </aside>
+  </div>
+
+  <footer class="player">
+    <div class="now-playing">
+      <div class="tiny-cover" id="playerCover">✦</div>
+      <div class="now-meta"><strong id="playerTitle">Belum ada lagu</strong><span id="playerArtist">Tambahkan musik untuk memulai</span></div>
+      <button class="heart-btn" id="playerFavorite" title="Tambah ke favorit">♡</button>
+    </div>
+    <div class="player-center">
+      <div class="controls"><button id="shuffleBtn" title="Acak">⤨</button><button id="prevBtn" title="Sebelumnya">▮◀</button><button class="play-btn" id="playBtn" title="Putar">▶</button><button id="nextBtn" title="Berikutnya">▶▮</button><button id="repeatBtn" title="Ulangi">↻</button></div>
+      <div class="timeline"><span id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
+      <canvas id="visualizer" width="500" height="34" aria-label="Visualizer audio"></canvas>
+    </div>
+    <div class="player-right"><button id="lyricsToggle" title="Tampilkan lirik">☷</button><span>🔊</span><input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.8"></div>
+  </footer>
+
+  <input id="filePicker" type="file" accept="audio/*" multiple hidden>
+  <audio id="audio" preload="metadata"></audio>
+  <script src="app.js"></script>
+  <script>if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body>
+</html>
